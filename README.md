@@ -24,23 +24,3 @@ npm ci --ignore-scripts
 | `tui.json` | `"file:///D:/code/opencode-math-display/tui.mjs"` | 注册 `/math` 命令 |
 
 如果文件尚不存在，创建它并写入 `{ "plugin": ["对应的文件地址"] }`；已有配置只需追加条目。**重启 OpenCode**，打开一段含公式的会话，输入 `/math` 即可试用。
-
-## 试阅导波算例
-
-[带材导波算例](examples/waveguide.md) 包含带中文下括注的虚功方程、波数方程和分块矩阵。在仓库目录运行：
-
-```sh
-npm run example
-```
-
-终端会打印简式。双击生成的 `examples/waveguide.html`，就能对照完整排版，无需先配置 OpenCode。
-
-<details>
-<summary><strong>支持的写法、数据位置与卸载</strong></summary>
-
-- **公式：** 行内支持 `$…$`、`\(…\)`，独立公式支持 `$$…$$`、`\[…\]`。代码块和行内代码保持原样；终端无法可靠表达的结构保留 LaTeX。
-- **原文：** OpenCode 历史中保存终端简式。插件在本机另存对应原文，供 `/math` 和后续模型上下文使用。预览本身不调用模型，也不请求 CDN。
-- **目录：** 默认是 `~/.local/share/opencode/math-display/`（遵循 `XDG_DATA_HOME`）。可用环境变量 `OPENCODE_MATH_HOME` 指定目录；若通过插件选项设置 `dataDir`，请为两个入口填写同一目录。
-- **卸载：** 移除两份配置中的插件条目并重启。若还要保留已转换回复的 LaTeX，请保留数据目录中的 `originals/`。
-
-</details>
