@@ -1,0 +1,25 @@
+{
+  "name": "opencode-math-display",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Readable mathematics in the OpenCode terminal and an offline typeset preview",
+  "type": "module",
+  "exports": {
+    "./server": "./server.mjs",
+    "./tui": "./tui.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "example": "node examples/build.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm-table": "2.0.1",
+    "micromark-extension-gfm-table": "2.1.2",
+    "saxes": "6.0.0"
+  }
+}
