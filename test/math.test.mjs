@@ -10,6 +10,13 @@ test('the real waveguide reply stays legible, with inertia, boundary labels, acc
   assert.doesNotMatch(result, /\\underbrace|\\mathbf|\\frac|\\begin/);
   assert.equal(terminalText(result), result);
 });
+test('the determinant equation has readable function boundaries and no invisible spacing marks', () => {
+  const tex = String.raw`\[\det D(k,\omega) = \det\!\left(K_1 + ikK_2 + k^2K_3 - \omega^2M\right) = 0.\]`;
+  assert.equal(terminalText(tex), '`det D(k,ω) = det(K₁ + ikK₂ + k²K₃ − ω²M) = 0.`');
+});
+test('function arguments, scripted names and explicit TeX spaces stay distinct', () => {
+  assert.equal(terminalText(String.raw`$\sin^2 x + \operatorname{rank}(A) + a\!b + a\,b$`), '`sin² x + rank(A) + ab + a b`');
+});
 test('all four delimiters preserve exact source slices and ordering', () => {
   const t = String.raw`行内 $x$ 与 \(y\)；块 $$a+b$$ 和 \[c+d\]。`;
   assert.deepEqual(segments(t).filter(x=>x.kind!=='text').map(x=>x.kind), ['inline','inline','block','block']);
